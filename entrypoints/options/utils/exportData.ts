@@ -1,5 +1,4 @@
-export default async function exportData(): Promise<void>
-{
+export default async function exportData(): Promise<void> {
 	const data: string = JSON.stringify({
 		local: await browser.storage.local.get(null),
 		sync: await browser.storage.sync.get(null)
@@ -16,4 +15,4 @@ export default async function exportData(): Promise<void>
 
 	URL.revokeObjectURL(element.href);
 	document.body.removeChild(element);
-};
+}

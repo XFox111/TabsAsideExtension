@@ -8,8 +8,7 @@ export default defineUnlistedScript({ main });
 
 const logger = getLogger("contentScript");
 
-async function main(): Promise<void>
-{
+async function main(): Promise<void> {
 	logger("init");
 
 	// This method tries to sequentially retrieve thumbnails from all know meta tags.
@@ -27,16 +26,13 @@ async function main(): Promise<void>
 		document.querySelector<HTMLLinkElement>("head link[rel=thumbnail]")?.href ??
 		document.querySelector<HTMLLinkElement>("head link[rel=image_src]")?.href;
 
-	if (thumbnailUrl)
-	{
+	if (thumbnailUrl) {
 		logger(`Found thumbnail for "${document.location.href}"`, thumbnailUrl);
 		await sendMessage("addThumbnail", {
 			url: document.location.href,
 			thumbnail: thumbnailUrl
 		});
-	}
-	else
-		logger(`No thumbnail found for "${document.location.href}"`);
+	} else logger(`No thumbnail found for "${document.location.href}"`);
 
 	logger("done");
 }

@@ -5,8 +5,7 @@ import { decompress } from "lzutf8";
 import type { LegacyCollection, LegacyGraphics } from "../models/LegacyModels";
 import migrateCollections from "./migrateCollections";
 
-export default async function migrateStorage(): Promise<void>
-{
+export default async function migrateStorage(): Promise<void> {
 	// Retrieve settings
 	const loadOnRestore: boolean | null = await storage.getItem<boolean>("sync:loadOnRestore");
 	const setAsideOnClick: boolean | null = await storage.getItem<boolean>("sync:setAsideOnClick");
@@ -15,8 +14,7 @@ export default async function migrateStorage(): Promise<void>
 
 	// Retrieve v2 collections
 	const legacyCollections: LegacyCollection[] = [];
-	Object.entries(await browser.storage.sync.get(null)).forEach(([key, value]) =>
-	{
+	Object.entries(await browser.storage.sync.get(null)).forEach(([key, value]) => {
 		if (key.startsWith("set_"))
 			legacyCollections.push({
 				...JSON.parse(decompress(value, { inputEncoding: "StorageBinaryString" })),
@@ -25,7 +23,7 @@ export default async function migrateStorage(): Promise<void>
 	});
 
 	// Retrieve v2 graphics
-	const v2Graphics: Record<string, LegacyGraphics> = await storage.getItem("local:thumbnails") ?? {};
+	const v2Graphics: Record<string, LegacyGraphics> = (await storage.getItem("local:thumbnails")) ?? {};
 
 	// Nuke everything
 	await browser.storage.local.clear();
@@ -35,12 +33,9 @@ export default async function migrateStorage(): Promise<void>
 	const [collections] = migrateCollections(legacyCollections);
 	const graphics: GraphicsStorage = {};
 
-	for (const [key, record] of Object.entries(v2Graphics))
-	{
-		if (!graphics[key])
-			graphics[key] = { icon: record.iconUrl, capture: record.pageCapture };
-		else
-		{
+	for (const [key, record] of Object.entries(v2Graphics)) {
+		if (!graphics[key]) graphics[key] = { icon: record.iconUrl, capture: record.pageCapture };
+		else {
 			graphics[key].icon ??= record.iconUrl;
 			graphics[key].capture ??= record.pageCapture;
 		}
@@ -49,12 +44,8 @@ export default async function migrateStorage(): Promise<void>
 	await saveCollections(collections, true, graphics);
 
 	// Migrate settings
-	if (loadOnRestore !== null)
-		settings.dismissOnLoad.setValue(!loadOnRestore);
-	if (setAsideOnClick !== null)
-		settings.contextAction.setValue(setAsideOnClick ? "action" : "open");
-	if (showDeleteDialog !== null)
-		settings.deletePrompt.setValue(showDeleteDialog);
-	if (listView !== null)
-		settings.tilesView.setValue(!listView);
+	if (loadOnRestore !== null) settings.dismissOnLoad.setValue(!loadOnRestore);
+	if (setAsideOnClick !== null) settings.contextAction.setValue(setAsideOnClick ? "action" : "open");
+	if (showDeleteDialog !== null) settings.deletePrompt.setValue(showDeleteDialog);
+	if (listView !== null) settings.tilesView.setValue(!listView);
 }

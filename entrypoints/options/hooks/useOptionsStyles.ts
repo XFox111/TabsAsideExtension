@@ -1,49 +1,41 @@
 import { makeStyles, tokens } from "@fluentui/react-components";
 
 export const useOptionsStyles = makeStyles({
-	main:
-	{
+	main: {
 		display: "grid",
 		gridTemplateRows: "auto 1fr",
 		height: "100%"
 	},
-	tabList:
-	{
+	tabList: {
 		flexWrap: "wrap"
 	},
-	article:
-	{
+	article: {
 		display: "flex",
 		flexFlow: "column",
 		gap: tokens.spacingVerticalMNudge,
 		padding: `${tokens.spacingVerticalS} ${tokens.spacingHorizontalM}`,
 		overflowY: "auto"
 	},
-	section:
-	{
+	section: {
 		display: "flex",
 		flexFlow: "column",
 		alignItems: "flex-start"
 	},
-	buttonFix:
-	{
+	buttonFix: {
 		minHeight: "32px"
 	},
-	horizontalButtons:
-	{
+	horizontalButtons: {
 		display: "flex",
 		flexWrap: "wrap",
 		gap: tokens.spacingHorizontalS
 	},
-	group:
-	{
+	group: {
 		display: "flex",
 		flexFlow: "column",
 		alignItems: "flex-start",
 		gap: tokens.spacingVerticalSNudge
 	},
-	img:
-	{
+	img: {
 		height: "100px",
 		flexGrow: 1,
 		alignSelf: "flex-end"

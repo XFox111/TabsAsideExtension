@@ -7,7 +7,6 @@
  * @returns A logging function that accepts any number of arguments and logs them
  *          to the console with the component-specific prefix.
  */
-export default function getLogger(component: string): (...data: any[]) => void
-{
-	return (...data: any[]): void => console.log(`[TabsAside.${component}]`, ...data);
+export default function getLogger(component: string): (...data: unknown[]) => void {
+	return (...data: unknown[]): void => console.log(`[TabsAside.${component}]`, ...data);
 }

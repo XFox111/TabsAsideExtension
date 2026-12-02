@@ -11,14 +11,13 @@ export default async function saveCollections(
 	collections: CollectionItem[],
 	updateCloud: boolean = true,
 	graphicsCache?: GraphicsStorage
-): Promise<void>
-{
+): Promise<void> {
 	const timestamp: number = Date.now();
 	await saveCollectionsToLocal(collections, timestamp);
 
-	if (updateCloud && await collectionStorage.disableCloud.getValue() !== true)
+	if (updateCloud && (await collectionStorage.disableCloud.getValue()) !== true)
 		await saveCollectionsToCloud(collections, timestamp);
 
 	await updateGraphics(collections, graphicsCache);
 	logger("Save complete");
-};
+}

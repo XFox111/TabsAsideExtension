@@ -1,6 +1,3 @@
-export const showWelcomeDialog = storage.defineItem(
-	"local:showWelcome",
-	{
-		fallback: false
-	}
-);
+export const showWelcomeDialog = storage.defineItem("local:showWelcome", {
+	fallback: false
+});

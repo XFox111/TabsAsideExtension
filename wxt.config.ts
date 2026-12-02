@@ -4,71 +4,49 @@ import { type ConfigEnv, defineConfig, type UserManifest } from "wxt";
 export default defineConfig({
 	modules: ["@wxt-dev/module-react", "@wxt-dev/i18n/module"],
 	vite: () => ({
-		build:
-		{
+		build: {
 			chunkSizeWarningLimit: 1000
 		}
 	}),
 	imports: {
-		dirsScanOptions:
-		{
+		dirsScanOptions: {
 			// Disable auto-imports for project's files
 			fileFilter: () => false
 		}
 	},
 
-	manifest: ({ browser }: ConfigEnv) =>
-	{
+	manifest: ({ browser }: ConfigEnv) => {
 		const manifest: UserManifest = {
 			name: "__MSG_manifest_name__",
 			description: "__MSG_manifest_description__",
 			homepage_url: "https://github.com/xfox111/TabsAsideExtension/",
 
-			action:
-			{
+			action: {
 				default_title: "__MSG_manifest_name__"
 			},
 
 			default_locale: "en",
-			permissions:
-				[
-					"storage",
-					"unlimitedStorage",
-					"tabs",
-					"notifications",
-					"contextMenus",
-					"tabGroups"
-				],
+			permissions: ["storage", "unlimitedStorage", "tabs", "notifications", "contextMenus", "tabGroups"],
 
-			optional_permissions:
-				[
-					"bookmarks",
-					"scripting"
-				],
+			optional_permissions: ["bookmarks", "scripting"],
 
-			commands:
-			{
-				show_collections:
-				{
-					suggested_key:
-					{
+			commands: {
+				show_collections: {
+					suggested_key: {
 						default: "Alt+P",
 						mac: "MacCtrl+P"
 					},
 					description: "__MSG_shortcuts_toggle_sidebar__"
 				},
 				set_aside: {
-					suggested_key:
-					{
+					suggested_key: {
 						default: "Alt+T",
 						mac: "MacCtrl+T"
 					},
 					description: "__MSG_shortcuts_set_aside__"
 				},
-				save:
-				{
-					suggested_key:
-					{
+				save: {
+					suggested_key: {
 						default: "Alt+U",
 						mac: "MacCtrl+U"
 					},
@@ -79,11 +57,9 @@ export default defineConfig({
 			optional_host_permissions: ["<all_urls>"]
 		};
 
-		if (browser === "firefox")
-		{
+		if (browser === "firefox") {
 			manifest.browser_specific_settings = {
-				gecko:
-				{
+				gecko: {
 					id: "tabsaside@xfox111.net",
 					strict_min_version: "140.0",
 

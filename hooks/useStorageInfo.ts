@@ -1,11 +1,8 @@
-export default function useStorageInfo(): StorageInfoHook
-{
+export default function useStorageInfo(): StorageInfoHook {
 	const [bytesInUse, setBytesInUse] = useState<number>(0);
 
-	useEffect(() =>
-	{
-		const updateValue = async () =>
-			setBytesInUse(await browser.storage.sync.getBytesInUse());
+	useEffect(() => {
+		const updateValue = async () => setBytesInUse(await browser.storage.sync.getBytesInUse());
 
 		updateValue();
 		browser.storage.sync.onChanged.addListener(updateValue);
@@ -19,9 +16,8 @@ export default function useStorageInfo(): StorageInfoHook
 	};
 }
 
-export type StorageInfoHook =
-	{
-		bytesInUse: number;
-		storageQuota: number;
-		usedStorageRatio: number;
-	};
+export type StorageInfoHook = {
+	bytesInUse: number;
+	storageQuota: number;
+	usedStorageRatio: number;
+};

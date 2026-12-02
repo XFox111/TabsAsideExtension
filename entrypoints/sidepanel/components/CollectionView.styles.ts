@@ -1,8 +1,7 @@
 import { makeStyles, tokens } from "@fluentui/react-components";
 
 export const useStyles_CollectionView = makeStyles({
-	root:
-	{
+	root: {
 		backgroundColor: tokens.colorNeutralBackground1,
 		border: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke1}`,
 		borderRadius: tokens.borderRadiusLarge,
@@ -11,31 +10,25 @@ export const useStyles_CollectionView = makeStyles({
 
 		"--border": tokens.colorNeutralForeground1,
 
-		"&:hover .CollectionView__toolbar, &:focus-within .CollectionView__toolbar":
-		{
+		"&:hover .CollectionView__toolbar, &:focus-within .CollectionView__toolbar": {
 			display: "flex"
 		},
 
-		"&:hover":
-		{
+		"&:hover": {
 			boxShadow: tokens.shadow4
 		},
 
-		"&:not(:focus-within) .compact":
-		{
+		"&:not(:focus-within) .compact": {
 			display: "none"
 		}
 	},
-	color:
-	{
+	color: {
 		border: `${tokens.strokeWidthThick} solid var(--border)`
 	},
-	verticalRoot:
-	{
+	verticalRoot: {
 		maxHeight: "560px"
 	},
-	empty:
-	{
+	empty: {
 		display: "flex",
 		flexFlow: "column",
 		flexGrow: 1,
@@ -48,23 +41,20 @@ export const useStyles_CollectionView = makeStyles({
 		color: tokens.colorNeutralForeground3,
 		height: "144px"
 	},
-	emptyText:
-	{
+	emptyText: {
 		display: "flex",
 		flexFlow: "column",
 		alignItems: "center",
 		gap: tokens.spacingVerticalXS
 	},
-	emptyCaption:
-	{
+	emptyCaption: {
 		display: "flex",
 		flexWrap: "wrap",
 		alignItems: "center",
 		justifyContent: "center",
 		columnGap: tokens.spacingHorizontalXS
 	},
-	list:
-	{
+	list: {
 		display: "grid",
 		padding: `${tokens.spacingVerticalXS} ${tokens.spacingHorizontalS}`,
 		columnGap: tokens.spacingHorizontalS,
@@ -75,33 +65,27 @@ export const useStyles_CollectionView = makeStyles({
 		maxWidth: "100%",
 		gridAutoFlow: "column"
 	},
-	verticalList:
-	{
+	verticalList: {
 		gridAutoFlow: "row",
 		width: "100%",
 		paddingBottom: tokens.spacingVerticalS,
 		gridAutoRows: import.meta.env.FIREFOX ? "min-content" : undefined
 	},
-	dragOverlay:
-	{
+	dragOverlay: {
 		cursor: "grabbing !important",
 		transform: "scale(1.05)",
 		boxShadow: `${tokens.shadow16} !important`,
-		"& > div":
-		{
+		"& > div": {
 			pointerEvents: "none"
 		}
 	},
-	sorting:
-	{
+	sorting: {
 		pointerEvents: "none"
 	},
-	dragging:
-	{
+	dragging: {
 		visibility: "hidden"
 	},
-	draggingOver:
-	{
+	draggingOver: {
 		backgroundColor: tokens.colorBrandBackground2
 	}
 });

@@ -5,8 +5,7 @@ const GroupContext = createContext<GroupContextType>(null!);
 
 export default GroupContext;
 
-export type GroupContextType =
-	{
-		group: GroupItem;
-		indices: number[];
-	};
+export type GroupContextType = {
+	group: GroupItem;
+	indices: number[];
+};

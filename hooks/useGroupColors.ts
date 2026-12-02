@@ -1,48 +1,39 @@
 import { makeStyles, tokens } from "@fluentui/react-components";
 
 export const useGroupColors: () => Record<`${Browser.tabGroups.Color}`, string> = makeStyles({
-	blue:
-	{
+	blue: {
 		"--border": tokens.colorPaletteBlueBorderActive,
 		"--text": tokens.colorNeutralForegroundInverted
 	},
-	cyan:
-	{
+	cyan: {
 		"--border": tokens.colorPaletteTealBorderActive,
 		"--text": tokens.colorNeutralForegroundInverted
 	},
-	green:
-	{
+	green: {
 		"--border": tokens.colorPaletteGreenBorderActive,
 		"--text": tokens.colorNeutralForegroundInverted
 	},
-	grey:
-	{
+	grey: {
 		"--border": tokens.colorPalettePlatinumBorderActive,
 		"--text": tokens.colorNeutralForegroundInverted
 	},
-	orange:
-	{
+	orange: {
 		"--border": tokens.colorPalettePeachBorderActive,
 		"--text": tokens.colorNeutralForegroundInverted
 	},
-	pink:
-	{
+	pink: {
 		"--border": tokens.colorPalettePinkBorderActive,
 		"--text": tokens.colorNeutralForegroundInverted
 	},
-	purple:
-	{
+	purple: {
 		"--border": tokens.colorPalettePurpleBorderActive,
 		"--text": tokens.colorNeutralForegroundStaticInverted
 	},
-	red:
-	{
+	red: {
 		"--border": tokens.colorPaletteRedBackground3,
 		"--text": tokens.colorNeutralForegroundStaticInverted
 	},
-	yellow:
-	{
+	yellow: {
 		"--border": tokens.colorPaletteYellowBorderActive,
 		"--text": tokens.colorNeutralForeground1Static
 	}

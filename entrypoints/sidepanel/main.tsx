@@ -20,19 +20,15 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
 document.title = i18n.t("manifest.name");
 trackPage("collection_list");
 
-function MainPage(): React.ReactElement
-{
+function MainPage(): React.ReactElement {
 	const cls = useStyles();
 
 	useLocalMigration();
-	useDialogTrain(
-		useWelcomeDialog,
-		useSettingsReviewDialog
-	);
+	useDialogTrain(useWelcomeDialog, useSettingsReviewDialog);
 
 	return (
 		<CollectionsProvider>
-			<main className={ cls.main }>
+			<main className={cls.main}>
 				<Header />
 				<Divider />
 				<CollectionListView />
@@ -42,8 +38,7 @@ function MainPage(): React.ReactElement
 }
 
 const useStyles = makeStyles({
-	main:
-	{
+	main: {
 		display: "grid",
 		gridTemplateRows: "auto auto 1fr",
 		height: "100vh"

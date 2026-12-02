@@ -1,7 +1,6 @@
 import type { CollectionItem, GraphicsStorage } from "@/models/CollectionModels";
 
-export const collectionStorage =
-{
+export const collectionStorage = {
 	chunkCount: storage.defineItem<number>("sync:chunkCount", { fallback: 0 }),
 	syncLastUpdated: storage.defineItem<number>("sync:lastUpdated", { fallback: 0 }),
 	localLastUpdated: storage.defineItem<number>("local:lastUpdated", { fallback: 0 }),

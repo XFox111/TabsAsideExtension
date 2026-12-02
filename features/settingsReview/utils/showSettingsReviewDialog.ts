@@ -1,6 +1,3 @@
-export const settingsForReview = storage.defineItem<string[]>(
-	"local:settingsForReview",
-	{
-		fallback: []
-	}
-);
+export const settingsForReview = storage.defineItem<string[]>("local:settingsForReview", {
+	fallback: []
+});

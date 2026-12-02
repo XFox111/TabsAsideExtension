@@ -7,65 +7,64 @@
 
 version: 2
 updates:
+    - package-ecosystem: "npm" # See documentation for possible values
+      directory: "/" # Location of package manifests
+      target-branch: "next"
+      assignees:
+          - "XFox111"
+      schedule:
+          interval: monthly
+      rebase-strategy: disabled
+      groups:
+          deps:
+              patterns:
+                  - "*"
+              exclude-patterns:
+                  - "react"
+                  - "react-dom"
+                  - "@types/react"
+                  - "@types/react-dom"
+                  - "scheduler"
+          react:
+              patterns:
+                  - "react"
+                  - "react-dom"
+                  - "@types/react"
+                  - "@types/react-dom"
+              update-types:
+                  - minor
+                  - patch
+          react-next:
+              patterns:
+                  - "react"
+                  - "react-dom"
+                  - "@types/react"
+                  - "@types/react-dom"
+              update-types:
+                  - major
 
-  - package-ecosystem: "npm" # See documentation for possible values
-    directory: "/" # Location of package manifests
-    target-branch: "next"
-    assignees:
-      - "XFox111"
-    schedule:
-      interval: monthly
-    rebase-strategy: disabled
-    groups:
-      deps:
-        patterns:
-          - "*"
-        exclude-patterns:
-          - "react"
-          - "react-dom"
-          - "@types/react"
-          - "@types/react-dom"
-          - "scheduler"
-      react:
-        patterns:
-          - "react"
-          - "react-dom"
-          - "@types/react"
-          - "@types/react-dom"
-        update-types:
-          - minor
-          - patch
-      react-next:
-        patterns:
-          - "react"
-          - "react-dom"
-          - "@types/react"
-          - "@types/react-dom"
-        update-types:
-          - major
+    - package-ecosystem: "github-actions"
+      directory: "/"
+      target-branch: "next"
+      assignees:
+          - "XFox111"
+      schedule:
+          interval: monthly
+      rebase-strategy: disabled
+      groups:
+          actions:
+              patterns:
+                  - "*"
 
-  - package-ecosystem: "github-actions"
-    directory: "/"
-    target-branch: "next"
-    assignees:
-      - "XFox111"
-    schedule:
-      interval: monthly
-    rebase-strategy: disabled
-    groups:
-      actions:
-        patterns:
-          - "*"
-
-  - package-ecosystem: "devcontainers"
-    directory: "/"
-    target-branch: "next"
-    assignees:
-      - "XFox111"
-    schedule:
-      interval: monthly
-    rebase-strategy: disabled
-    groups:
-      devcontainers:
-        patterns:
-          - "*"
+    - package-ecosystem: "devcontainers"
+      directory: "/"
+      target-branch: "next"
+      assignees:
+          - "XFox111"
+      schedule:
+          interval: monthly
+      rebase-strategy: disabled
+      groups:
+          devcontainers:
+              patterns:
+                  - "*"

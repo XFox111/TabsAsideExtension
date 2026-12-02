@@ -1,3 +1,4 @@
+/* eslint-disable @eslint-react/no-array-index-key */
 import CollectionHeader from "@/entrypoints/sidepanel/components/collections/CollectionHeader";
 import useDndItem from "@/entrypoints/sidepanel/hooks/useDndItem";
 import { useGroupColors } from "@/hooks/useGroupColors";
@@ -17,31 +18,40 @@ export default function CollectionView({
 	index: collectionIndex,
 	dragOverlay,
 	compact
-}: CollectionViewProps): ReactElement
-{
+}: CollectionViewProps): ReactElement {
 	const { tilesView } = useCollections();
 	const {
 		setNodeRef,
 		nodeProps,
 		setActivatorNodeRef,
 		activatorProps,
-		activeItem, isCurrentlySorting, isBeingDragged, isActiveOverThis: isOver
+		activeItem,
+		isCurrentlySorting,
+		isBeingDragged,
+		isActiveOverThis: isOver
 	} = useDndItem({ id: collectionIndex.toString(), data: { indices: [collectionIndex], item: collection } });
 
 	const isActiveOverThis: boolean = isOver && activeItem?.item.type !== "collection";
 
-	const tabCount: number = useMemo(() => collection.items.flatMap(i => i.type === "group" ? i.items : i).length, [collection.items]);
-	const hasPinnedGroup: boolean = useMemo(() => collection.items.length > 0 &&
-		(collection.items[0].type === "group" && collection.items[0].pinned === true), [collection.items]);
+	const tabCount: number = useMemo(
+		() => collection.items.flatMap((i) => (i.type === "group" ? i.items : i)).length,
+		[collection.items]
+	);
+	const hasPinnedGroup: boolean = useMemo(
+		() =>
+			collection.items.length > 0 && collection.items[0].type === "group" && collection.items[0].pinned === true,
+		[collection.items]
+	);
 
 	const cls = useStyles_CollectionView();
 	const colorCls = useGroupColors();
 
 	return (
-		<CollectionContext.Provider value={ { collection, tabCount, hasPinnedGroup } }>
+		<CollectionContext value={{ collection, tabCount, hasPinnedGroup }}>
 			<div
-				ref={ setNodeRef } { ...nodeProps }
-				className={ mergeClasses(
+				ref={setNodeRef}
+				{...nodeProps}
+				className={mergeClasses(
 					cls.root,
 					collection.color && colorCls[collection.color],
 					collection.color && cls.color,
@@ -50,48 +60,59 @@ export default function CollectionView({
 					isBeingDragged && cls.dragging,
 					isCurrentlySorting && cls.sorting,
 					isActiveOverThis && cls.draggingOver
-				) }
+				)}
 			>
+				<CollectionHeader dragHandleProps={activatorProps} dragHandleRef={setActivatorNodeRef} />
 
-				<CollectionHeader dragHandleProps={ activatorProps } dragHandleRef={ setActivatorNodeRef } />
-
-				{ (!activeItem || activeItem.item.type !== "collection") && !dragOverlay &&
+				{(!activeItem || activeItem.item.type !== "collection") && !dragOverlay && (
 					<>
-						{ collection.items.length < 1 ?
-							<div className={ mergeClasses(cls.empty, compact === true && "compact") }>
-								<CollectionsRegular fontSize={ 32 } />
-								<Body1Strong>{ i18n.t("collections.empty") }</Body1Strong>
+						{collection.items.length < 1 ? (
+							<div className={mergeClasses(cls.empty, compact === true && "compact")}>
+								<CollectionsRegular fontSize={32} />
+								<Body1Strong>{i18n.t("collections.empty")}</Body1Strong>
 							</div>
-							:
-							<div className={ mergeClasses(cls.list, !tilesView && cls.verticalList, compact === true && "compact") }>
+						) : (
+							<div
+								className={mergeClasses(
+									cls.list,
+									!tilesView && cls.verticalList,
+									compact === true && "compact"
+								)}
+							>
 								<SortableContext
-									items={ collection.items.map((_, index) => [collectionIndex, index].join("/")) }
-									strategy={ tilesView ? horizontalListSortingStrategy : verticalListSortingStrategy }
+									items={collection.items.map((_, index) => [collectionIndex, index].join("/"))}
+									strategy={tilesView ? horizontalListSortingStrategy : verticalListSortingStrategy}
 								>
-									{ collection.items.map((i, index) =>
-										i.type === "group" ?
+									{collection.items.map((i, index) =>
+										i.type === "group" ? (
 											<GroupView
-												key={ index } group={ i } indices={ [collectionIndex, index] }
-												collectionId={ collection.timestamp } />
-											:
+												key={index}
+												group={i}
+												indices={[collectionIndex, index]}
+												collectionId={collection.timestamp}
+											/>
+										) : (
 											<TabView
-												key={ index } tab={ i } indices={ [collectionIndex, index] }
-												collectionId={ collection.timestamp } />
-									) }
+												key={index}
+												tab={i}
+												indices={[collectionIndex, index]}
+												collectionId={collection.timestamp}
+											/>
+										)
+									)}
 								</SortableContext>
 							</div>
-						}
+						)}
 					</>
-				}
-			</div >
-		</CollectionContext.Provider>
+				)}
+			</div>
+		</CollectionContext>
 	);
 }
 
-export type CollectionViewProps =
-	{
-		collection: CollectionItem;
-		index: number;
-		dragOverlay?: boolean;
-		compact?: boolean | null;
-	};
+export type CollectionViewProps = {
+	collection: CollectionItem;
+	index: number;
+	dragOverlay?: boolean;
+	compact?: boolean | null;
+};

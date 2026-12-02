@@ -5,9 +5,11 @@
 	"type": "module",
 	"scripts": {
 		"dev": "wxt",
-		"build": "npm run lint && wxt build --mv3",
-		"zip": "npm run lint && wxt zip --mv3",
-		"lint": "tsc --noEmit && eslint . -c eslint.config.js",
+		"build": "wxt build --mv3",
+		"zip": "wxt zip --mv3",
+		"lint": "tsc --noEmit && eslint . -c eslint.config.ts",
+		"format": "prettier . --write",
+		"format:check": "prettier . --check",
 		"prepare": "wxt prepare",
 		"postinstall": "wxt prepare"
 	},
@@ -26,15 +28,15 @@
 		"react-dom": "^19.3.1"
 	},
 	"devDependencies": {
-		"@eslint/css": "^2.0.1",
+		"@eslint-react/eslint-plugin": "^5.30.7",
 		"@eslint/js": "^10.0.1",
-		"@eslint/json": "^2.1.1",
-		"@stylistic/eslint-plugin": "^5.10.0",
 		"@types/react": "^19.3.3",
 		"@types/react-dom": "^19.3.0",
 		"@wxt-dev/module-react": "^1.2.2",
-		"eslint": "^10",
-		"globals": "^17.14.0",
+		"eslint": "^10.16.0",
+		"eslint-config-prettier": "^10.1.9",
+		"globals": "^17.15.0",
+		"prettier": "^3.10.1",
 		"typescript": "^6",
 		"typescript-eslint": "^8.74.0",
 		"wxt": "^0.21.5"

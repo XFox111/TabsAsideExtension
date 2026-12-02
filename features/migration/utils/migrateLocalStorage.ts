@@ -3,8 +3,7 @@ import saveCollections from "@/features/collectionStorage/utils/saveCollections"
 import { type LegacyCollection } from "../models/LegacyModels";
 import migrateCollections from "./migrateCollections";
 
-export default async function migrateLocalStorage(): Promise<void>
-{
+export default async function migrateLocalStorage(): Promise<void> {
 	// Retrieve v1 collections
 	const legacyCollections: LegacyCollection[] = JSON.parse(globalThis.localStorage?.getItem("sets") || "[]");
 

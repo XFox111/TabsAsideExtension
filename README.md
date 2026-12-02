@@ -12,6 +12,7 @@ Stemming its roots from the original Microsoft Edge browser feature, this extens
 It allows you to save and manage your tabs in a convenient way, providing a range of features that make it easy to organize and access your saved tabs.
 
 ## Features
+
 - **Save tabs**: Save all your open tabs in a single click, and restore them later
 - **Organize tabs**: Create collections and subgroups to organize your saved tabs
 - **Search tabs**: Quickly find the tabs you need using the search feature
@@ -22,6 +23,7 @@ It allows you to save and manage your tabs in a convenient way, providing a rang
 Check out our [latest blog post](https://at.xfox111.net/tabs-aside-3-0) regarding all the new features and improvements in Tabs aside 3.0
 
 ## Languages
+
 - Chinese (Simplified)
 - English
 - Italian
@@ -32,6 +34,7 @@ Check out our [latest blog post](https://at.xfox111.net/tabs-aside-3-0) regardin
 - Ukrainian
 
 ## Download
+
 [![Chrome web store](https://img.shields.io/chrome-web-store/users/mgmjbodjgijnebfgohlnjkegdpbdjgin?label=Chrome%20webstore%20users)](https://chrome.google.com/webstore/detail/mgmjbodjgijnebfgohlnjkegdpbdjgin)
 [![Firefox Browser Add-ons](https://img.shields.io/amo/users/ms-edge-tabs-aside?label=Firefox%20Browser%20Add-ons%20users)](https://addons.mozilla.org/firefox/addon/ms-edge-tabs-aside/)
 [![Edge Add-ons](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fkmnblllmalkiapkfknnlpobmjjdnlhnd&query=%24.activeInstallCount&label=Edge%20Add-ons%20users)](https://microsoftedge.microsoft.com/addons/detail/kmnblllmalkiapkfknnlpobmjjdnlhnd)
@@ -70,22 +73,25 @@ Check out our [latest blog post](https://at.xfox111.net/tabs-aside-3-0) regardin
 > 5. Done!
 
 > **Important!**
-This will _replace_ officialy installed version if you have one.
-If you want to sideload it without replacing to run both versions at the same time - before loading add-on, open `manifest.json` in a text editor and change `id` key (it's `tabsaside@xfox111.net` by default) to something else
+> This will _replace_ officialy installed version if you have one.
+> If you want to sideload it without replacing to run both versions at the same time - before loading add-on, open `manifest.json` in a text editor and change `id` key (it's `tabsaside@xfox111.net` by default) to something else
 
 </details>
 
 > **Note:** If you delete the extension folder it will disappear from your browser
+
 ---
 
 </details>
 
 ## Contributing
+
 [![GitHub issues](https://img.shields.io/github/issues/xfox111/TabsAsideExtension)](https://github.com/xfox111/TabsAsideExtension/issues)
 [![CI](https://github.com/XFox111/TabsAsideExtension/actions/workflows/cd_pipeline.yml/badge.svg)](https://github.com/XFox111/TabsAsideExtension/actions/workflows/cd_pipeline.yml)
 [![GitHub repo size](https://img.shields.io/github/repo-size/xfox111/TabsAsideExtension?label=repo%20size)](https://github.com/xfox111/TabsAsideExtension)
 
 There are many ways in which you can participate in the project, for example:
+
 - [Submit bugs and feature requests](https://github.com/xfox111/TabsAsideExtension/issues), and help us verify as they are checked in
 - Review [source code changes](https://github.com/xfox111/TabsAsideExtension/pulls)
 - Review documentation and make pull requests for anything from typos to new content

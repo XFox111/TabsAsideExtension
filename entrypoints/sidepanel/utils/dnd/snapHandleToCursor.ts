@@ -2,20 +2,12 @@ import { type Modifier } from "@dnd-kit/core";
 import { type Coordinates, getEventCoordinates } from "@dnd-kit/utilities";
 import { type DndItem } from "../../hooks/useDndItem";
 
-export const snapHandleToCursor: Modifier = ({
-	activatorEvent,
-	draggingNodeRect,
-	transform,
-	active
-}) =>
-{
-	if (draggingNodeRect && activatorEvent)
-	{
+export const snapHandleToCursor: Modifier = ({ activatorEvent, draggingNodeRect, transform, active }) => {
+	if (draggingNodeRect && activatorEvent) {
 		const activeItem: DndItem | undefined = active?.data.current as DndItem;
 		const activatorCoordinates: Coordinates | null = getEventCoordinates(activatorEvent);
 
-		if (!activatorCoordinates)
-			return transform;
+		if (!activatorCoordinates) return transform;
 
 		const initX: number = activatorCoordinates.x - draggingNodeRect.left;
 		const initY: number = activatorCoordinates.y - draggingNodeRect.top;

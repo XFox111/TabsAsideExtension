@@ -1,8 +1,7 @@
 import { makeStyles, tokens } from "@fluentui/react-components";
 
 export const useStyles_TabView = makeStyles({
-	root:
-	{
+	root: {
 		display: "grid",
 		position: "relative",
 
@@ -19,29 +18,24 @@ export const useStyles_TabView = makeStyles({
 		textDecoration: "none !important",
 		userSelect: "none",
 
-		"&:hover button, &:focus-within button":
-		{
+		"&:hover button, &:focus-within button": {
 			display: "inline-flex"
 		},
 
-		"&:hover":
-		{
+		"&:hover": {
 			boxShadow: tokens.shadow4
 		},
 
-		"&:focus-visible":
-		{
+		"&:focus-visible": {
 			outline: `2px solid ${tokens.colorStrokeFocus2}`
 		}
 	},
-	listView:
-	{
+	listView: {
 		width: "100%",
 		height: "min-content",
 		marginBottom: tokens.spacingVerticalNone
 	},
-	image:
-	{
+	image: {
 		zIndex: 0,
 		position: "absolute",
 		height: "100%",
@@ -50,8 +44,7 @@ export const useStyles_TabView = makeStyles({
 		borderRadius: tokens.borderRadiusMedium,
 		objectFit: "cover"
 	},
-	header:
-	{
+	header: {
 		zIndex: 1,
 		alignSelf: "end",
 		minHeight: "32px",
@@ -68,44 +61,36 @@ export const useStyles_TabView = makeStyles({
 		"-webkit-backdrop-filer": "blur(4px)",
 		backdropFilter: "blur(4px)"
 	},
-	icon:
-	{
+	icon: {
 		cursor: "grab",
 		padding: `${tokens.spacingVerticalSNudge} ${tokens.spacingHorizontalSNudge}`,
 		height: "32px",
 		boxSizing: "border-box",
 
-		"&:active":
-		{
+		"&:active": {
 			cursor: "grabbing"
 		}
 	},
-	title:
-	{
+	title: {
 		overflowX: "hidden",
 		justifySelf: "start",
 		maxWidth: "100%"
 	},
-	deleteButton:
-	{
+	deleteButton: {
 		display: "none"
 	},
-	showDeleteButton:
-	{
+	showDeleteButton: {
 		display: "inline-flex"
 	},
-	dragOverlay:
-	{
+	dragOverlay: {
 		cursor: "grabbing !important",
 		transform: "scale(1.05)",
 		boxShadow: `${tokens.shadow16} !important`,
-		"& > div":
-		{
+		"& > div": {
 			pointerEvents: "none"
 		}
 	},
-	dragging:
-	{
+	dragging: {
 		visibility: "hidden"
 	}
 });

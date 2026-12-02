@@ -1,6 +1,5 @@
 html,
-body
-{
+body {
 	padding: 0;
 	margin: 0;
 
@@ -11,47 +10,40 @@ body
 	overflow: hidden;
 }
 
-*
-{
+* {
 	margin: 0;
 	box-sizing: border-box;
 }
 
-#root > .fui-FluentProvider
-{
+#root > .fui-FluentProvider {
 	height: 100vh;
 	overflow: hidden;
 }
 
 /* width */
-::-webkit-scrollbar
-{
+::-webkit-scrollbar {
 	width: 8px;
 	height: 8px;
 }
 
 /* Track */
-::-webkit-scrollbar-track
-{
+::-webkit-scrollbar-track {
 	background: transparent;
 }
 
 /* Handle */
-::-webkit-scrollbar-thumb
-{
+::-webkit-scrollbar-thumb {
 	/* eslint-disable-next-line css/no-invalid-properties */
 	background-color: var(--colorNeutralStroke1);
 	border-radius: 4px;
 }
 
-::-webkit-scrollbar-thumb:hover
-{
+::-webkit-scrollbar-thumb:hover {
 	/* eslint-disable-next-line css/no-invalid-properties */
 	background-color: var(--colorNeutralStroke1Hover);
 }
 
-::-webkit-scrollbar-thumb:hover:active
-{
+::-webkit-scrollbar-thumb:hover:active {
 	/* eslint-disable-next-line css/no-invalid-properties */
 	background-color: var(--colorNeutralStroke1Pressed);
 }

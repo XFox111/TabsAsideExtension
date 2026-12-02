@@ -1,24 +1,20 @@
 import type { ClientRect, CollisionDescriptor } from "@dnd-kit/core";
 import { type Coordinates } from "@dnd-kit/utilities";
 
-export function getRectSideCoordinates(rect: ClientRect, before: boolean, vertical?: boolean)
-{
-	if (before)
-		return vertical ? bottomsideOfRect(rect) : rightsideOfRect(rect);
+export function getRectSideCoordinates(rect: ClientRect, before: boolean, vertical?: boolean) {
+	if (before) return vertical ? bottomsideOfRect(rect) : rightsideOfRect(rect);
 
 	return vertical ? topsideOfRect(rect) : leftsideOfRect(rect);
 }
 
-export function getMaxIntersectionRatio(entry: ClientRect, target: ClientRect): number
-{
+export function getMaxIntersectionRatio(entry: ClientRect, target: ClientRect): number {
 	const entrySize = entry.width * entry.height;
 	const targetSize = target.width * target.height;
 
 	return Math.min(targetSize / entrySize, entrySize / targetSize);
 }
 
-function topsideOfRect(rect: ClientRect): Coordinates
-{
+function topsideOfRect(rect: ClientRect): Coordinates {
 	const { left, top } = rect;
 
 	return {
@@ -27,8 +23,7 @@ function topsideOfRect(rect: ClientRect): Coordinates
 	};
 }
 
-function bottomsideOfRect(rect: ClientRect): Coordinates
-{
+function bottomsideOfRect(rect: ClientRect): Coordinates {
 	const { left, bottom } = rect;
 	return {
 		x: left + rect.width * 0.5,
@@ -36,8 +31,7 @@ function bottomsideOfRect(rect: ClientRect): Coordinates
 	};
 }
 
-function rightsideOfRect(rect: ClientRect): Coordinates
-{
+function rightsideOfRect(rect: ClientRect): Coordinates {
 	const { right, top } = rect;
 	return {
 		x: right,
@@ -45,8 +39,7 @@ function rightsideOfRect(rect: ClientRect): Coordinates
 	};
 }
 
-function leftsideOfRect(rect: ClientRect): Coordinates
-{
+function leftsideOfRect(rect: ClientRect): Coordinates {
 	const { left, top } = rect;
 	return {
 		x: left,
@@ -78,21 +71,18 @@ function leftsideOfRect(rect: ClientRect): Coordinates
  * SOFTWARE.
  */
 
-export function distanceBetween(p1: Coordinates, p2: Coordinates)
-{
+export function distanceBetween(p1: Coordinates, p2: Coordinates) {
 	return Math.sqrt(Math.pow(p1.x - p2.x, 2) + Math.pow(p1.y - p2.y, 2));
 }
 
 export function sortCollisionsAsc(
 	{ data: { value: a } }: CollisionDescriptor,
 	{ data: { value: b } }: CollisionDescriptor
-)
-{
+) {
 	return a - b;
 }
 
-export function getIntersectionRatio(entry: ClientRect, target: ClientRect): number
-{
+export function getIntersectionRatio(entry: ClientRect, target: ClientRect): number {
 	const top = Math.max(target.top, entry.top);
 	const left = Math.max(target.left, entry.left);
 	const right = Math.min(target.left + target.width, entry.left + entry.width);
@@ -100,13 +90,11 @@ export function getIntersectionRatio(entry: ClientRect, target: ClientRect): num
 	const width = right - left;
 	const height = bottom - top;
 
-	if (left < right && top < bottom)
-	{
+	if (left < right && top < bottom) {
 		const targetArea = target.width * target.height;
 		const entryArea = entry.width * entry.height;
 		const intersectionArea = width * height;
-		const intersectionRatio =
-			intersectionArea / (targetArea + entryArea - intersectionArea);
+		const intersectionRatio = intersectionArea / (targetArea + entryArea - intersectionArea);
 
 		return Number(intersectionRatio.toFixed(4));
 	}
@@ -115,12 +103,7 @@ export function getIntersectionRatio(entry: ClientRect, target: ClientRect): num
 	return 0;
 }
 
-export function centerOfRectangle(
-	rect: ClientRect,
-	left = rect.left,
-	top = rect.top
-): Coordinates
-{
+export function centerOfRectangle(rect: ClientRect, left = rect.left, top = rect.top): Coordinates {
 	return {
 		x: left + rect.width * 0.5,
 		y: top + rect.height * 0.5

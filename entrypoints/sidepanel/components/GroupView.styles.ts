@@ -1,8 +1,7 @@
 import { makeStyles, tokens } from "@fluentui/react-components";
 
 export const useStyles_GroupView = makeStyles({
-	root:
-	{
+	root: {
 		display: "flex",
 		flexFlow: "column",
 		alignSelf: "normal",
@@ -11,18 +10,15 @@ export const useStyles_GroupView = makeStyles({
 		paddingBottom: tokens.spacingVerticalNone,
 		borderRadius: tokens.borderRadiusLarge,
 
-		"&:hover .GroupView-toolbar, &:focus-within .GroupView-toolbar":
-		{
+		"&:hover .GroupView-toolbar, &:focus-within .GroupView-toolbar": {
 			visibility: "visible"
 		},
 
-		"&:hover":
-		{
+		"&:hover": {
 			backgroundColor: tokens.colorNeutralBackground1Hover
 		}
 	},
-	header:
-	{
+	header: {
 		display: "flex",
 		justifyContent: "space-between",
 		alignItems: "flex-end",
@@ -31,12 +27,10 @@ export const useStyles_GroupView = makeStyles({
 		borderBottom: `${tokens.strokeWidthThick} solid var(--border)`,
 		borderBottomLeftRadius: tokens.borderRadiusLarge
 	},
-	verticalHeader:
-	{
+	verticalHeader: {
 		borderBottomLeftRadius: tokens.borderRadiusNone
 	},
-	title:
-	{
+	title: {
 		display: "grid",
 		gridAutoFlow: "column",
 		alignItems: "center",
@@ -56,30 +50,24 @@ export const useStyles_GroupView = makeStyles({
 		backgroundColor: "var(--border)",
 		color: "var(--text)"
 	},
-	verticalTitle:
-	{
+	verticalTitle: {
 		borderBottomLeftRadius: tokens.borderRadiusNone
 	},
-	pinned:
-	{
+	pinned: {
 		backgroundColor: "transparent"
 	},
-	toolbar:
-	{
+	toolbar: {
 		display: "flex",
 		gap: tokens.spacingHorizontalS,
 		visibility: "hidden"
 	},
-	showToolbar:
-	{
+	showToolbar: {
 		visibility: "visible"
 	},
-	openAllLink:
-	{
+	openAllLink: {
 		whiteSpace: "nowrap"
 	},
-	empty:
-	{
+	empty: {
 		display: "flex",
 		flexFlow: "column",
 		alignItems: "center",
@@ -89,41 +77,34 @@ export const useStyles_GroupView = makeStyles({
 		height: "120px",
 		marginBottom: tokens.spacingVerticalSNudge
 	},
-	verticalEmpty:
-	{
+	verticalEmpty: {
 		height: "auto",
 		padding: `${tokens.spacingVerticalS} ${tokens.spacingHorizontalM}`
 	},
-	list:
-	{
+	list: {
 		display: "flex",
 		columnGap: tokens.spacingHorizontalS,
 		rowGap: tokens.spacingHorizontalSNudge,
 		height: "100%",
 		position: "relative"
 	},
-	verticalList:
-	{
+	verticalList: {
 		flexFlow: "column"
 	},
-	verticalListCollapsed:
-	{
+	verticalListCollapsed: {
 		maxHeight: "136px",
 		overflow: "clip"
 	},
-	horizontalListCollapsed:
-	{
+	horizontalListCollapsed: {
 		maxWidth: "400px",
 		overflow: "clip"
 	},
-	listContainer:
-	{
+	listContainer: {
 		padding: `${tokens.spacingVerticalS} ${tokens.spacingHorizontalXS}`,
 		paddingBottom: tokens.spacingVerticalNone,
 		height: "100%"
 	},
-	verticalListContainer:
-	{
+	verticalListContainer: {
 		borderLeft: `${tokens.strokeWidthThick} solid var(--border)`,
 		padding: tokens.spacingVerticalSNudge,
 		marginBottom: tokens.spacingVerticalSNudge,
@@ -131,24 +112,20 @@ export const useStyles_GroupView = makeStyles({
 		borderBottomLeftRadius: tokens.borderRadiusNone,
 		borderTop: "none"
 	},
-	pinnedColor:
-	{
+	pinnedColor: {
 		"--border": tokens.colorNeutralStrokeAccessible,
 		"--text": tokens.colorNeutralForeground1
 	},
-	dragOverlay:
-	{
+	dragOverlay: {
 		backgroundColor: tokens.colorNeutralBackground1Hover,
 		transform: "scale(1.05)",
 		cursor: "grabbing !important",
 		boxShadow: `${tokens.shadow16} !important`,
-		"& > div":
-		{
+		"& > div": {
 			pointerEvents: "none"
 		}
 	},
-	dragging:
-	{
+	dragging: {
 		visibility: "hidden"
 	}
 });

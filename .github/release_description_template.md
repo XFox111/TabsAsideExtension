@@ -4,6 +4,7 @@ From now on we are starting to roll out updates on every first Tuesday of the mo
 -->
 
 ## What's new
+
 <!-- - Dependency updates and security patches (#) -->
 
 <!-- ### Fixed security issues in this update

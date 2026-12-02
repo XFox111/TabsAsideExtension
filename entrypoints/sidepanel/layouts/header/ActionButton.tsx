@@ -7,22 +7,27 @@ import { createCollectionFromTabs } from "@/utils/createCollectionFromTabs";
 import { getTabsToSaveAsync } from "@/utils/getTabsToSaveAsync";
 import sendPartialSaveNotification from "@/utils/sendPartialSaveNotification";
 import watchTabSelection from "@/utils/watchTabSelection";
-import { Menu, type MenuButtonProps, MenuItem, MenuList, MenuPopover, MenuTrigger, SplitButton } from "@fluentui/react-components";
+import {
+	Menu,
+	type MenuButtonProps,
+	MenuItem,
+	MenuList,
+	MenuPopover,
+	MenuTrigger,
+	SplitButton
+} from "@fluentui/react-components";
 import * as ic from "@fluentui/react-icons";
 import { type ReactElement } from "react";
 
-export default function ActionButton(): ReactElement
-{
+export default function ActionButton(): ReactElement {
 	const { addCollection } = useCollections();
 	const [defaultAction] = useSettings("defaultSaveAction");
 	const [selection, setSelection] = useState<"all" | "selected">("all");
 
-	const handleAction = async (primary: boolean) =>
-	{
+	const handleAction = async (primary: boolean) => {
 		const [tabs, skipCount] = await getTabsToSaveAsync();
 
-		if (tabs.length < 1)
-		{
+		if (tabs.length < 1) {
 			await sendPartialSaveNotification();
 			return;
 		}
@@ -30,24 +35,20 @@ export default function ActionButton(): ReactElement
 		const collection: CollectionItem = await createCollectionFromTabs(tabs);
 		await addCollection(collection);
 
-		if (skipCount > 0)
-			await sendPartialSaveNotification();
+		if (skipCount > 0) await sendPartialSaveNotification();
 
 		const closeTabs: boolean = primary === (defaultAction === "set_aside");
 
-		if (closeTabs)
-			await closeTabsAsync(tabs);
+		if (closeTabs) await closeTabsAsync(tabs);
 
 		track(closeTabs ? "set_aside" : "save");
 	};
 
-	useEffect(() =>
-	{
+	useEffect(() => {
 		return watchTabSelection(setSelection);
 	}, []);
 
-	if (defaultAction === null)
-		return <div />;
+	if (defaultAction === null) return <div />;
 
 	const primaryActionKey: ActionsKey = `${defaultAction}.${selection}`;
 	const PrimaryIcon = actionIcons[primaryActionKey];
@@ -57,22 +58,22 @@ export default function ActionButton(): ReactElement
 	return (
 		<Menu positioning="below-end">
 			<MenuTrigger disableButtonEnhancement>
-				{ (triggerProps: MenuButtonProps) => (
+				{(triggerProps: MenuButtonProps) => (
 					<SplitButton
 						appearance="primary"
-						icon={ <PrimaryIcon /> }
-						menuButton={ triggerProps }
-						primaryActionButton={ { onClick: () => handleAction(true) } }
+						icon={<PrimaryIcon />}
+						menuButton={triggerProps}
+						primaryActionButton={{ onClick: () => handleAction(true) }}
 					>
-						{ i18n.t(`actions.${primaryActionKey}`) }
+						{i18n.t(`actions.${primaryActionKey}`)}
 					</SplitButton>
-				) }
+				)}
 			</MenuTrigger>
 
 			<MenuPopover>
 				<MenuList>
-					<MenuItem icon={ <SecondaryIcon /> } onClick={ () => handleAction(false) }>
-						{ i18n.t(`actions.${secondaryActionKey}`) }
+					<MenuItem icon={<SecondaryIcon />} onClick={() => handleAction(false)}>
+						{i18n.t(`actions.${secondaryActionKey}`)}
 					</MenuItem>
 				</MenuList>
 			</MenuPopover>
@@ -80,8 +81,7 @@ export default function ActionButton(): ReactElement
 	);
 }
 
-const actionIcons: Record<ActionsKey, ic.FluentIcon> =
-{
+const actionIcons: Record<ActionsKey, ic.FluentIcon> = {
 	"save.all": ic.bundleIcon(ic.SaveArrowRight20Filled, ic.SaveArrowRight20Regular),
 	"save.selected": ic.bundleIcon(ic.SaveCopy20Filled, ic.SaveCopy20Regular),
 	"set_aside.all": ic.bundleIcon(ic.ArrowRight20Filled, ic.ArrowRight20Regular),
@@ -90,8 +90,7 @@ const actionIcons: Record<ActionsKey, ic.FluentIcon> =
 
 export type ActionsKey = `${SettingsValue<"defaultSaveAction">}.${"all" | "selected"}`;
 
-export type ActionsValue =
-	{
-		label: string;
-		icon: ic.FluentIcon;
-	};
+export type ActionsValue = {
+	label: string;
+	icon: ic.FluentIcon;
+};

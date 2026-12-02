@@ -1,8 +1,7 @@
 import { makeStyles, tokens } from "@fluentui/react-components";
 
 export const useStyles_CollectionListView = makeStyles({
-	root:
-	{
+	root: {
 		display: "flex",
 		flexFlow: "column",
 		gap: tokens.spacingVerticalM,
@@ -10,18 +9,15 @@ export const useStyles_CollectionListView = makeStyles({
 		overflowX: "hidden",
 		overflowY: "auto"
 	},
-	collectionList:
-	{
+	collectionList: {
 		display: "flex",
 		flexFlow: "column",
 		gap: tokens.spacingVerticalM
 	},
-	searchBar:
-	{
+	searchBar: {
 		boxShadow: tokens.shadow2
 	},
-	emptySearch:
-	{
+	emptySearch: {
 		display: "flex",
 		flexFlow: "column",
 		flexGrow: 1,
@@ -29,8 +25,7 @@ export const useStyles_CollectionListView = makeStyles({
 		justifyContent: "center",
 		gap: tokens.spacingVerticalS
 	},
-	empty:
-	{
+	empty: {
 		display: "flex",
 		flexFlow: "column",
 		alignItems: "center",
@@ -39,21 +34,17 @@ export const useStyles_CollectionListView = makeStyles({
 		padding: `${tokens.spacingVerticalM} ${tokens.spacingHorizontalM}`,
 		color: tokens.colorNeutralForeground2
 	},
-	msgBar:
-	{
+	msgBar: {
 		flex: "none"
 	},
-	listView:
-	{
+	listView: {
 		display: "grid",
 
-		"@media screen and (min-width: 360px)":
-		{
+		"@media screen and (min-width: 360px)": {
 			gridTemplateColumns: "repeat(auto-fit, minmax(360px, 1fr))"
 		}
 	},
-	compactList:
-	{
+	compactList: {
 		alignItems: "baseline"
 	}
 });
