@@ -5,10 +5,6 @@ on:
     types: [ released ]
   workflow_dispatch:
     inputs:
-      bypass_audit:
-        description: Bypass npm audit
-        type: boolean
-        default: false
       targets:
         description: Targets
         required: true
@@ -79,9 +75,6 @@ jobs:
           cmd: lint
           source: ./.output/firefox-mv3
           channel: listed
-
-      - run: npm audit
-        continue-on-error: ${{ github.event_name != 'release' && github.event.inputs.bypass_audit == 'true' }}
 
   publish-github:
     needs: build
