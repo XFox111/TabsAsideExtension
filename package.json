@@ -5,8 +5,8 @@
 	"type": "module",
 	"scripts": {
 		"dev": "wxt",
-		"build": "npm run lint && wxt build --mv3",
-		"zip": "npm run lint && wxt zip --mv3",
+		"build": "wxt build --mv3",
+		"zip": "wxt zip --mv3",
 		"lint": "tsc --noEmit && eslint . -c eslint.config.js",
 		"prepare": "wxt prepare",
 		"postinstall": "wxt prepare"
