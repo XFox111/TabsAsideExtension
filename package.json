@@ -17,7 +17,7 @@
 		"@dnd-kit/sortable": "^10.0.0",
 		"@dnd-kit/utilities": "^3.2.2",
 		"@fluentui/react-components": "^9.75.3",
-		"@fluentui/react-icons": "^2.0.347",
+		"@fluentui/react-icons": "^2.0.348",
 		"@webext-core/messaging": "^4.0.2",
 		"@wxt-dev/analytics": "^0.5.9",
 		"@wxt-dev/i18n": "^0.2.9",
@@ -28,15 +28,15 @@
 	"devDependencies": {
 		"@eslint/css": "^2.0.1",
 		"@eslint/js": "^10.0.1",
-		"@eslint/json": "^2.1.1",
-		"@stylistic/eslint-plugin": "^6.0.1",
+		"@eslint/json": "^2.1.2",
+		"@stylistic/eslint-plugin": "^6.1.1",
 		"@types/react": "^19.3.3",
 		"@types/react-dom": "^19.3.0",
 		"@wxt-dev/module-react": "^1.2.2",
 		"eslint": "^10",
-		"globals": "^17.14.0",
+		"globals": "^17.15.1",
 		"typescript": "^6",
-		"typescript-eslint": "^8.74.0",
+		"typescript-eslint": "^8.79.0",
 		"wxt": "^0.21.5"
 	},
 	"allowScripts": {
